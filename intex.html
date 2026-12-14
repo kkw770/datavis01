@@ -1,0 +1,125 @@
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem;">
+  <div style="background: var(--surface-1); border-radius: var(--radius); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 4px;">해킹 검거율 (2014~2023)</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0; color: #a32d2d;">26.11%</p>
+    <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0;">14개 유형 중 최하위</p>
+  </div>
+  <div style="background: var(--surface-1); border-radius: var(--radius); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 4px;">사이버금융범죄 검거율</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0; color: #a32d2d;">32.31%</p>
+    <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0;">14개 유형 중 2번째로 낮음</p>
+  </div>
+  <div style="background: var(--surface-1); border-radius: var(--radius); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 4px;">10년간 최다 발생 유형</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0;">사이버사기</p>
+    <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0;">검거율 74.54% · 4개 유형 중 최상위</p>
+  </div>
+</div>
+
+<p style="font-size: 13px; font-weight: 500; color: var(--text-secondary); margin: 0 0 4px;">연도별 발생건수 추이 · 4대 유형</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; font-size: 12px; color: var(--text-secondary);">
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2a78d6;"></span>사이버사기</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #eb6834;"></span>사이버금융범죄</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1baf7a;"></span>해킹</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #eda100;"></span>사이버 도박</span>
+</div>
+<div style="position: relative; width: 100%; height: 260px; margin-bottom: 2rem;">
+  <canvas id="lineChart" role="img" aria-label="2014년부터 2023년까지 사이버사기, 사이버금융범죄, 해킹, 사이버 도박의 연도별 발생건수 추이 라인 차트">사이버사기는 2014년 56667건에서 2023년 167688건으로 꾸준히 증가. 나머지 세 유형은 상대적으로 낮은 수준에서 등락.</canvas>
+</div>
+
+<p style="font-size: 13px; font-weight: 500; color: var(--text-secondary); margin: 0 0 4px;">대분류별 검거율 · 14개 전체 (검거율 낮은순)</p>
+<div style="display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--text-secondary);">
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #e34948;"></span>해킹, 사이버금융범죄</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #b4b2a9;"></span>그 외</span>
+</div>
+<div style="position: relative; width: 100%; height: 600px;">
+  <canvas id="barChart" role="img" aria-label="14개 사이버범죄 대분류의 검거율을 낮은 순으로 정렬한 가로 막대 차트. 해킹과 사이버금융범죄만 빨간색으로 강조">검거율이 낮은 순: 해킹 26.11%, 사이버금융범죄 32.31%, 기타 정보통신망 침해형 범죄 35.97%, 악성프로그램 45.73%, 사이버저작권침해 56.50%, 기타 정보통신망 이용형 범죄 56.73%, 서비스거부공격 60.00%, 기타 불법 컨텐츠 61.11%, 사이버 명예훼손 68.46%, 개인위치정보 침해 68.63%, 사이버사기 74.54%, 사이버 음란물 83.43%, 사이버 스토킹 86.33%, 사이버 도박 96.75%.</canvas>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const years = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+const lineSeries = {
+  '사이버사기':    { color: '#2a78d6', dash: [], data: [56667,81849,100369,92636,112000,136074,174328,141154,155715,167688] },
+  '사이버금융범죄': { color: '#eb6834', dash: [6,3], data: [15596,14584,5528,4832,4215,8718,17665,25097,24233,23055] },
+  '해킹':          { color: '#1baf7a', dash: [2,2], data: [1648,2247,1847,2430,2178,2664,3176,2839,2396,2696] },
+  '사이버 도박':    { color: '#eda100', dash: [8,3,2,3], data: [4271,3352,9538,5130,3012,5346,5692,5505,2996,3436] }
+};
+
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: Object.entries(lineSeries).map(([name, s]) => ({
+      label: name,
+      data: s.data,
+      borderColor: s.color,
+      backgroundColor: s.color,
+      borderWidth: 2,
+      borderDash: s.dash,
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      tension: 0.15,
+      fill: false
+    }))
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: (c) => c.dataset.label + ': ' + c.parsed.y.toLocaleString() + '건' } }
+    },
+    scales: {
+      x: { grid: { display: false }, border: { display: false }, ticks: { color: '#898781', font: { size: 11 } } },
+      y: { beginAtZero: true, grid: { color: '#e1e0d9' }, border: { display: false }, ticks: { color: '#898781', font: { size: 11 }, callback: (v) => v.toLocaleString() } }
+    }
+  }
+});
+
+const barRows = [
+  { name: '해킹', rate: 26.11 },
+  { name: '사이버금융범죄', rate: 32.31 },
+  { name: '기타 정보통신망 침해형 범죄', rate: 35.97 },
+  { name: '악성프로그램', rate: 45.73 },
+  { name: '사이버저작권침해', rate: 56.50 },
+  { name: '기타 정보통신망 이용형 범죄', rate: 56.73 },
+  { name: '서비스거부공격', rate: 60.00 },
+  { name: '기타 불법 컨텐츠', rate: 61.11 },
+  { name: '사이버 명예훼손', rate: 68.46 },
+  { name: '개인위치정보 침해', rate: 68.63 },
+  { name: '사이버사기', rate: 74.54 },
+  { name: '사이버 음란물', rate: 83.43 },
+  { name: '사이버 스토킹', rate: 86.33 },
+  { name: '사이버 도박', rate: 96.75 }
+];
+const highlighted = ['해킹', '사이버금융범죄'];
+
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: barRows.map(r => r.name),
+    datasets: [{
+      label: '검거율',
+      data: barRows.map(r => r.rate),
+      backgroundColor: barRows.map(r => highlighted.includes(r.name) ? '#e34948' : '#b4b2a9'),
+      borderRadius: 4,
+      barThickness: 20
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: (c) => '검거율 ' + c.parsed.x.toFixed(2) + '%' } }
+    },
+    scales: {
+      x: { beginAtZero: true, max: 100, grid: { display: false }, border: { display: false }, ticks: { color: '#898781', font: { size: 11 }, callback: (v) => v + '%' } },
+      y: { grid: { display: false }, border: { display: false }, ticks: { color: '#52514e', font: { size: 12 } } }
+    }
+  }
+});
+</script>
